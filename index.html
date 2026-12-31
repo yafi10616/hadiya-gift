@@ -1101,6 +1101,93 @@
 
     const STORAGE_KEY = 'digital_gifts_free_v1';
 
+    /* ---------- تخزين سحابي: صور الهدية وبياناتها تُرفع إلى مشروع Supabase مستقل ----------
+       الهدية تُحفظ محلياً كما كان، ثم تُرفع نسخة إلى السحابة، فيعمل رابطها على أي جهاز. */
+    const CLOUD_URL = 'https://dxybqkbpidnkvyyaaaqf.supabase.co';
+    const CLOUD_KEY = 'sb_publishable_LWURt39Htmi4mQ93WoTF5Q_Vfw9oVQ8';
+    const CLOUD_BUCKET = 'gifts';
+
+    function cloudPut(path, body, type) {
+      return fetch(CLOUD_URL + '/storage/v1/object/' + CLOUD_BUCKET + '/' + path, {
+        method: 'POST',
+        headers: {
+          apikey: CLOUD_KEY,
+          authorization: 'Bearer ' + CLOUD_KEY,
+          'content-type': type || 'application/octet-stream',
+          'cache-control': 'public, max-age=31536000',
+          'x-upsert': 'false'
+        },
+        body
+      }).then(function (res) {
+        if (!res.ok) throw new Error('upload ' + res.status);
+        return CLOUD_URL + '/storage/v1/object/public/' + CLOUD_BUCKET + '/' + path;
+      });
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = String(dataUrl).split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'application/octet-stream';
+      const binary = atob(parts[1] || '');
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+
+    function giftShareLink(id) {
+      return location.origin + location.pathname + '?gift=' + encodeURIComponent(id);
+    }
+
+    async function publishGiftToCloud(gift) {
+      const copy = JSON.parse(JSON.stringify(gift));
+      const images = [];
+      for (let i = 0; i < (gift.images || []).length; i += 1) {
+        const src = gift.images[i];
+        images.push(src.indexOf('data:') === 0 ? await cloudPut('img/' + gift.id + '/' + i + '.jpg', dataUrlToBlob(src), 'image/jpeg') : src);
+      }
+      copy.images = images;
+      if (copy.audioData && copy.audioData.indexOf('data:') === 0) {
+        copy.audioData = await cloudPut('audio/' + gift.id + '.mp3', dataUrlToBlob(copy.audioData), 'audio/mpeg');
+      }
+      await cloudPut('gift/' + gift.id + '.json', JSON.stringify(copy), 'application/json');
+      const gifts = getSavedGifts();
+      const at = gifts.findIndex(function (g) { return g.id === gift.id; });
+      if (at >= 0) {
+        gifts[at] = copy;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts)); } catch (e) {}
+      }
+      gift.images = copy.images;
+      gift.audioData = copy.audioData;
+      return giftShareLink(gift.id);
+    }
+
+    function loadGiftFromCloud(id) {
+      return fetch(CLOUD_URL + '/storage/v1/object/public/' + CLOUD_BUCKET + '/gift/' + encodeURIComponent(id) + '.json', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (gift) { if (gift) openExperience(gift); return gift; })
+        .catch(function () { return null; });
+    }
+
+    function showShareLink(url) {
+      const overlay = document.getElementById('expOverlay');
+      if (!overlay) return;
+      let bar = document.getElementById('shareBar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'shareBar';
+        bar.style.cssText = 'position:fixed; left:12px; right:12px; bottom:12px; z-index:80; display:flex; gap:8px; align-items:center; padding:10px 12px; border-radius:14px; background:#1a1220f2; border:1px solid #d4af3755; color:#f3e09c; font-size:0.85rem;';
+        overlay.appendChild(bar);
+      }
+      bar.innerHTML = '<span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">رابط الهدية: <span dir="ltr">' + url + '</span></span>';
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-gold btn-sm';
+      btn.type = 'button';
+      btn.textContent = 'نسخ الرابط';
+      btn.onclick = function () {
+        navigator.clipboard.writeText(url).then(function () { btn.textContent = 'تم النسخ ✓'; setTimeout(function () { btn.textContent = 'نسخ الرابط'; }, 2000); });
+      };
+      bar.appendChild(btn);
+    }
+
     function init() {
       renderTemplates('all');
       populateTemplateSelect();
@@ -1120,6 +1207,7 @@
       if (urlGift) {
         const found = getSavedGifts().find(g => g.id === urlGift);
         if (found) openExperience(found);
+        else loadGiftFromCloud(urlGift);
       }
     }
 
@@ -1267,6 +1355,10 @@
 
       closeWizard();
       openExperience(gift);
+      publishGiftToCloud(gift).then(showShareLink).catch(function () {
+        const bar = document.getElementById('shareBar');
+        if (bar) bar.textContent = 'تعذّر رفع الهدية إلى التخزين السحابي. تحقق من الاتصال ثم أعد المحاولة.';
+      });
     }
 
     function openMyGifts() {
