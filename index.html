@@ -1037,7 +1037,7 @@
         </div>
 
         <div class="note">
-          ملاحظة: يتم حفظ الصور والموسيقى داخل متصفحك (localStorage). حاول استخدام صور ومقطع صوتي بحجم خفيف (أقل من 3 ميجابايت) لضمان الحفظ السريع، أو اربط الملف لاحقاً بتخزين سحابي مجاني مثل Supabase.
+          ملاحظة: الصور والموسيقى تُرفع إلى التخزين السحابي بحجمها الأصلي وتُفتح عند من تُهديه من أي جهاز، وحد الملف الواحد ٥٠ ميغابايت. تُحفظ قائمة «هداياي» في متصفحك.
         </div>
       </div>
 
@@ -1107,6 +1107,30 @@
     const CLOUD_KEY = 'sb_publishable_LWURt39Htmi4mQ93WoTF5Q_Vfw9oVQ8';
     const CLOUD_BUCKET = 'gifts';
 
+    const CLOUD_MAX_BYTES = 50 * 1024 * 1024;
+
+    function dataUrlMime(dataUrl) {
+      const m = String(dataUrl).match(/^data:([^;,]+)/);
+      return m ? m[1] : 'application/octet-stream';
+    }
+
+    function cloudExtFor(mime) {
+      if (/jpe?g/.test(mime)) return 'jpg';
+      if (/png/.test(mime)) return 'png';
+      if (/webp/.test(mime)) return 'webp';
+      if (/gif/.test(mime)) return 'gif';
+      if (/mpeg|mp3/.test(mime)) return 'mp3';
+      if (/mp4|m4a|aac/.test(mime)) return 'm4a';
+      if (/wav/.test(mime)) return 'wav';
+      if (/ogg|opus/.test(mime)) return 'ogg';
+      if (/quicktime/.test(mime)) return 'mov';
+      return 'bin';
+    }
+
+    function tooBigMessage(file) {
+      return 'الملف «' + file.name + '» أكبر من الحد، الحد ٥٠ ميغا.';
+    }
+
     function cloudPut(path, body, type) {
       return fetch(CLOUD_URL + '/storage/v1/object/' + CLOUD_BUCKET + '/' + path, {
         method: 'POST',
@@ -1142,19 +1166,24 @@
       const images = [];
       for (let i = 0; i < (gift.images || []).length; i += 1) {
         const src = gift.images[i];
-        images.push(src.indexOf('data:') === 0 ? await cloudPut('img/' + gift.id + '/' + i + '.jpg', dataUrlToBlob(src), 'image/jpeg') : src);
+        if (src.indexOf('data:') === 0) {
+          const mime = dataUrlMime(src);
+          images.push(await cloudPut('img/' + gift.id + '/' + i + '.' + cloudExtFor(mime), dataUrlToBlob(src), mime));
+        } else {
+          images.push(src);
+        }
       }
       copy.images = images;
       if (copy.audioData && copy.audioData.indexOf('data:') === 0) {
-        copy.audioData = await cloudPut('audio/' + gift.id + '.mp3', dataUrlToBlob(copy.audioData), 'audio/mpeg');
+        const mime = dataUrlMime(copy.audioData);
+        copy.audioData = await cloudPut('audio/' + gift.id + '.' + cloudExtFor(mime), dataUrlToBlob(copy.audioData), mime);
       }
       await cloudPut('gift/' + gift.id + '.json', JSON.stringify(copy), 'application/json');
       const gifts = getSavedGifts();
       const at = gifts.findIndex(function (g) { return g.id === gift.id; });
-      if (at >= 0) {
-        gifts[at] = copy;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts)); } catch (e) {}
-      }
+      if (at >= 0) gifts[at] = copy;
+      else gifts.unshift(copy);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts)); } catch (e) {}
       gift.images = copy.images;
       gift.audioData = copy.audioData;
       return giftShareLink(gift.id);
@@ -1263,6 +1292,10 @@
     function handleImageUpload(e) {
       const files = Array.from(e.target.files || []);
       files.forEach(file => {
+        if (file.size > CLOUD_MAX_BYTES) {
+          alert(tooBigMessage(file));
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           uploadedImages.push(reader.result);
@@ -1296,6 +1329,11 @@
     function handleAudioUpload(e) {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (file.size > CLOUD_MAX_BYTES) {
+        alert(tooBigMessage(file));
+        e.target.value = '';
+        return;
+      }
       uploadedAudioName = file.name;
       const reader = new FileReader();
       reader.onload = () => {
@@ -1345,12 +1383,13 @@
         createdAt: new Date().toISOString()
       };
 
+      const saved = Object.assign({}, gift, { images: [], audioData: null });
       const gifts = getSavedGifts();
-      gifts.unshift(gift);
+      gifts.unshift(saved);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
       } catch {
-        alert('حجم الصور أو الموسيقى كبير على ذاكرة المتصفح المؤقتة (localStorage)، سيتم فتح المعاينة الآن بدون حفظ دائم. قلّل حجم الملفات أو اربط الموقع بتخزين سحابي مجاني.');
+        alert('تعذّر حفظ قائمة الهدايا في هذا المتصفح (الذاكرة ممتلئة). امسح بعض الهدايا القديمة من «هداياي» ثم أعد المحاولة.');
       }
 
       closeWizard();
@@ -1373,8 +1412,9 @@
               <strong>${escapeHtml(g.title)}</strong>
               <div style="font-size:0.85rem; color:var(--text-muted);">من: ${escapeHtml(g.sender)} ← إلى: ${escapeHtml(g.receiver)}</div>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" type="button" onclick="openSavedGift('${g.id}')">فتح</button>
+              <button class="btn btn-gold btn-sm" type="button" onclick="copyGiftLink('${g.id}', this)">نسخ الرابط</button>
               <button class="btn btn-outline btn-sm" type="button" onclick="deleteGift('${g.id}')">حذف</button>
             </div>
           </div>
@@ -1385,6 +1425,16 @@
 
     function closeMyGifts() {
       document.getElementById('myGiftsModal').classList.remove('open');
+    }
+
+    function copyGiftLink(id, btn) {
+      const url = giftShareLink(id);
+      navigator.clipboard.writeText(url).then(function () {
+        if (btn) {
+          btn.textContent = 'تم النسخ ✓';
+          setTimeout(function () { btn.textContent = 'نسخ الرابط'; }, 2000);
+        }
+      });
     }
 
     function openSavedGift(id) {
