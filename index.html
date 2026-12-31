@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اصنع هديتك التفاعلية مجاناً</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0f0e17;
+      --bg-card: #191724;
+      --bg-soft: #232032;
+      --text-main: #fffaf5;
+      --text-muted: #b8b2c4;
+      --accent: #e05d7b;
+      --accent-hover: #c94866;
+      --gold: #d4af37;
+      --gold-light: #f3e09c;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top right, #23182e 0%, var(--bg-dark) 48%, #0a0910 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 14, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover, .nav-links button.link-btn:hover {
+      color: var(--text-main);
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #b83b5e);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(224, 93, 123, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #eb6987, var(--accent));
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3e09c, var(--gold));
+      color: #1f1606;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 54px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #ff99b2, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero 3D Envelope Preview */
+    .hero-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-envelope-wrap {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: min(360px, 86vw);
+      height: 240px;
+      background: linear-gradient(160deg, #fff5eb, #f3e2d3);
+      border-radius: 16px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .preview-envelope-wrap:hover .envelope-card {
+      transform: translateY(-6px) rotateX(4deg);
+    }
+
+    .env-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 55%;
+      background: linear-gradient(180deg, #ebd2be, #f7e9dc);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(155, 118, 83, 0.25);
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f9e498, #c49725 65%, #8c6812);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #3d2804;
+      border: 2px solid rgba(255, 244, 196, 0.7);
+      z-index: 3;
+    }
+
+    .env-label {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      color: #5b3b2d;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .preview-hint {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .chip {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Templates Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 20px;
+    }
+
+    .tpl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tpl-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(224, 93, 123, 0.5);
+    }
+
+    .tpl-banner {
+      height: 112px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tpl-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tpl-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .tpl-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .feat-icon {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .feat-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .feat-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal / Wizard */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 13, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .step-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .step-pill.active {
+      background: rgba(224, 93, 123, 0.16);
+      color: #ff99b2;
+      border-color: var(--accent);
+    }
+
+    .form-step {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .form-step.active {
+      display: flex;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="date"], input[type="password"], textarea, select {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .upload-box {
+      border: 1.5px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(212, 175, 55, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .thumb-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-item button {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .wizard-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .note {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* Experience Overlay */
+    .exp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at top, #2c1628 0%, #0d0b14 60%, #07060b 100%);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .exp-overlay.open {
+      display: flex;
+    }
+
+    .exp-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto 18px;
+      gap: 10px;
+    }
+
+    .exp-stage {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding-bottom: 40px;
+    }
+
+    .exp-card {
+      width: 100%;
+      background: rgba(25, 23, 36, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .typewriter-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      line-height: 1.95;
+      color: #fff6ed;
+      white-space: pre-wrap;
+      min-height: 90px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cd-box {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 12px 8px;
+      border: 1px solid var(--border);
+    }
+
+    .cd-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .cd-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .scratch-wrap {
+      position: relative;
+      width: min(360px, 100%);
+      height: 150px;
+      margin: 14px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #2d1b2e, #1a1220);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .scratch-secret {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .reasons-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    .reasons-list li {
+      background: var(--bg-soft);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border-right: 3px solid var(--accent);
+    }
+
+    /* Floating hearts */
+    .heart-particle {
+      position: fixed;
+      bottom: -20px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 300;
+      animation: floatUp 3.2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-95vh) scale(1.4); opacity: 0; }
+    }
+
+    /* My Gifts list */
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header (No logo / No brand name) -->
+  <header>
+    <div class="container nav">
+      <nav class="nav-links">
+        <a href="#templates">القوالب</a>
+        <a href="#features">المميزات</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <button class="link-btn" type="button" onclick="openMyGifts()">هداياي</button>
+      </nav>
+      <button class="btn btn-primary" type="button" onclick="openWizard()">اصنع هديتك مجاناً</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">مجاني 100% بدون أي رسوم</div>
+        <h1>اصنع <span>رسالة تفاعلية</span> لا تُنسى وأرسلها في لحظات</h1>
+        <p>اختر قالباً مناسباً، اكتب رسالتك، أضف صورك وموسيقاك من جهازك، واختر كلمة سر أو كرت خدش للمفاجأة — كل ذلك مجاناً وبسهولة تامة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick="openWizard()">ابدأ الآن مجاناً</button>
+          <button class="btn btn-outline" type="button" onclick="openDemoExperience()">شاهد تجربة حية</button>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <div class="preview-envelope-wrap" onclick="openDemoExperience()" title="اضغط لفتح الظرف">
+          <div class="envelope-card">
+            <div class="env-flap"></div>
+            <div class="env-seal">💌</div>
+            <div class="env-label">اضغط لفتح رسالتك</div>
+          </div>
+        </div>
+        <div class="preview-hint">معاينة تفاعلية للظرف والختم الذهبي</div>
+      </div>
+    </section>
+
+    <!-- Templates -->
+    <section id="templates">
+      <div class="section-head">
+        <h2>اختر القالب المناسب لمناسبتك</h2>
+        <p>8 قوالب جاهزة بتصاميم مختلفة يمكنك تخصيصها بالكامل وإرسالها مجاناً.</p>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="chip active" type="button" data-filter="all">الكل</button>
+        <button class="chip" type="button" data-filter="love">حب ورومانسية</button>
+        <button class="chip" type="button" data-filter="birthday">عيد ميلاد</button>
+        <button class="chip" type="button" data-filter="thanks">شكر وتقدير</button>
+        <button class="chip" type="button" data-filter="apology">اعتذار ومصالحة</button>
+      </div>
+
+      <div class="grid" id="templatesGrid"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-head">
+        <h2>كل ما تحتاجه في هدية رقمية واحدة</h2>
+        <p>مصممة لتمنح من تحب تجربة مليئة بالمشاعر والتفاعل.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🔒</div>
+          <h3>قفل بكلمة سر</h3>
+          <p>أضف سؤالاً أو كلمة سر لا يعرفها إلا الشخص المقصود لفتح الظرف.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⏳</div>
+          <h3>كبسولة زمنية وعداد</h3>
+          <p>حدد تاريخاً يفتح فيه الظرف تلقائياً أو أضف عداداً لذكرى جميلة تجمعكما.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🖼️</div>
+          <h3>صورك وموسيقاك</h3>
+          <p>ارفع صوراً وملف موسيقى مباشرة من جهازك أو استخدم معزوفة البيانو المدمجة.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">✨</div>
+          <h3>كرت خدش ورسالة أخيرة</h3>
+          <p>أخفِ مفاجأة تحت كرت خدش تفاعلي يمسحه المتلقي بإصبعه أو بالماوس.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <h2>الأسئلة الشائعة</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>هل استخدام الموقع مجاني فعلاً؟ <span>+</span></summary>
+          <p>نعم، مجاني 100% بدون أي رسوم أو اشتراكات أو دفع مسبق.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل يمكنني رفع صوري وموسيقاي من جهازي؟ <span>+</span></summary>
+          <p>نعم، يمكنك اختيار الصور وملف الصوت مباشرة من جهازك داخل معالج الإنشاء، كما يتوفر خيار معزوفة بيانو هادئة مدمجة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>أين تُحفظ الهدايا وكيف أشاركها مع جهاز آخر؟ <span>+</span></summary>
+          <p>في هذه النسخة المستقلة تُحفظ الهدايا والصور والصوت داخل متصفحك (localStorage). لمشاركة الملفات عبر الإنترنت مع أجهزة أخرى يمكنك ربطه لاحقاً بأي خدمة تخزين سحابي مجانية مثل Supabase أو Firebase.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">صُمّم لإنشاء ومشاركة الهدايا الرقمية التفاعلية مجاناً.</div>
+  </footer>
+
+  <!-- Wizard Modal -->
+  <div class="modal-backdrop" id="wizardModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>اصنع هديتك التفاعلية</h2>
+        <button class="close-btn" type="button" onclick="closeWizard()">×</button>
+      </div>
+
+      <div class="steps-bar">
+        <div class="step-pill active" data-step="1">1. القالب والأسماء</div>
+        <div class="step-pill" data-step="2">2. الحماية والتوقيت</div>
+        <div class="step-pill" data-step="3">3. الرسالة والوسائط</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="form-step active" id="step1">
+        <label class="field">
+          اختر القالب
+          <select id="giftTemplate"></select>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            اسم المرسل
+            <input type="text" id="senderName" placeholder="مثال: يافع" />
+          </label>
+          <label class="field">
+            اسم المستلم
+            <input type="text" id="receiverName" placeholder="مثال: ورد" />
+          </label>
+        </div>
+        <label class="field">
+          عنوان الهدية
+          <input type="text" id="giftTitle" placeholder="مثال: رسالة من القلب" />
+        </label>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" id="step2">
+        <div class="form-row">
+          <label class="field">
+            كلمة سر لفتح الظرف (اختياري)
+            <input type="text" id="giftPassword" placeholder="اتركه فارغاً إن لم ترغب" />
+          </label>
+          <label class="field">
+            تلميح كلمة السر (اختياري)
+            <input type="text" id="passwordHint" placeholder="مثال: أول مكان التقينا فيه" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            تاريخ الكبسولة الزمنية (اختياري)
+            <input type="date" id="unlockDate" />
+          </label>
+          <label class="field">
+            تاريخ بداية الذكرى للعداد (اختياري)
+            <input type="date" id="memoryDate" />
+          </label>
+        </div>
+        <label class="field">
+          3 أسباب تجعلني أقدّرك (سبب في كل سطر)
+          <textarea id="giftReasons" placeholder="لأن ابتسامتك تغير يومي&#10;لأنك دائماً بجانبي&#10;لأنك تستحق الأجمل دائماً"></textarea>
+        </label>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" id="step3">
+        <label class="field">
+          الرسالة الأساسية
+          <textarea id="giftMessage" placeholder="اكتب رسالتك هنا بكل صدق ومشاعر..."></textarea>
+        </label>
+
+        <label class="field">
+          المفاجأة المخفية تحت كرت الخدش
+          <input type="text" id="scratchText" placeholder="مثال: موعدنا القادم على عشاء هادئ ❤️" />
+        </label>
+
+        <div class="upload-box">
+          <strong>الصور (من جهازك)</strong>
+          <input type="file" id="imageInput" accept="image/*" multiple />
+          <div class="thumb-grid" id="imageThumbs"></div>
+        </div>
+
+        <div class="upload-box">
+          <strong>الموسيقى الخلفية</strong>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="radio" name="musicMode" value="piano" checked onchange="toggleMusicMode()" /> معزوفة بيانو هادئة مدمجة
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="radio" name="musicMode" value="upload" onchange="toggleMusicMode()" /> رفع موسيقى من جهازي
+            </label>
+          </div>
+          <div id="audioUploadArea" style="display:none; flex-direction:column; gap:8px;">
+            <input type="file" id="audioInput" accept="audio/*" />
+            <div id="audioPreviewWrap" style="display:none; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span id="audioFileName" style="font-size:0.86rem; color:var(--gold-light);"></span>
+              <audio id="audioPreview" controls style="height:36px;"></audio>
+              <button class="btn btn-outline btn-sm" type="button" onclick="removeUploadedAudio()">إزالة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          ملاحظة: يتم حفظ الصور والموسيقى داخل متصفحك (localStorage). حاول استخدام صور ومقطع صوتي بحجم خفيف (أقل من 3 ميجابايت) لضمان الحفظ السريع، أو اربط الملف لاحقاً بتخزين سحابي مجاني مثل Supabase.
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <button class="btn btn-outline" type="button" id="prevBtn" onclick="changeStep(-1)" style="visibility:hidden;">السابق</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline" type="button" id="nextBtn" onclick="changeStep(1)">التالي</button>
+          <button class="btn btn-primary" type="button" id="saveBtn" onclick="saveAndPreviewGift()" style="display:none;">حفظ ومعاينة الهدية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Gifts Modal -->
+  <div class="modal-backdrop" id="myGiftsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>هداياي المحفوظة</h2>
+        <button class="close-btn" type="button" onclick="closeMyGifts()">×</button>
+      </div>
+      <div id="myGiftsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Experience Overlay -->
+  <div class="exp-overlay" id="expOverlay">
+    <div class="exp-topbar">
+      <button class="btn btn-outline btn-sm" type="button" onclick="closeExperience()">✕ إغلاق</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-gold btn-sm" type="button" id="musicToggleBtn" onclick="toggleExpMusic()">🎵 تشغيل الموسيقى</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="burstHearts()">❤️ قلوب</button>
+      </div>
+    </div>
+
+    <div class="exp-stage" id="expStage"></div>
+  </div>
+
+  <script>
+    const TEMPLATES = [
+      { id: 'royal-love', name: 'ظرف الختم الذهبي', category: 'love', tag: 'رومانسي', icon: '💌', bg: 'linear-gradient(135deg, #4b1d3f, #25132e)', desc: 'تصميم كلاسيكي دافئ مع ختم شمعي ذهبي وخط أميري أنيق.' },
+      { id: 'midnight-stars', name: 'ليلة النجوم', category: 'love', tag: 'حب', icon: '🌙', bg: 'linear-gradient(135deg, #162447, #1f4068)', desc: 'رسالة حالمة بألوان الليل الهادئ مع موسيقى بيانو رومانسية.' },
+      { id: 'rose-garden', name: 'حديقة الورد', category: 'love', tag: 'رومانسي', icon: '🌹', bg: 'linear-gradient(135deg, #6b1d2f, #3b101b)', desc: 'مناسبة لرسائل الشوق والذكريات الجميلة مع معرض صور.' },
+      { id: 'birthday-gold', name: 'احتفال عيد ميلاد', category: 'birthday', tag: 'عيد ميلاد', icon: '🎂', bg: 'linear-gradient(135deg, #5a3e1b, #2b1d0d)', desc: 'مفاجأة مبهجة مع كرت خدش وعداد عمر أو أمنيات خاصة.' },
+      { id: 'confetti-joy', name: 'فرحة يومك', category: 'birthday', tag: 'عيد ميلاد', icon: '🎉', bg: 'linear-gradient(135deg, #3c1e5a, #1d1130)', desc: 'ألوان حيوية واحتفالية لأقرب الأشخاص إلى قلبك.' },
+      { id: 'warm-thanks', name: 'بطاقة امتنان', category: 'thanks', tag: 'شكر', icon: '✨', bg: 'linear-gradient(135deg, #1f4037, #122620)', desc: 'عبّر عن شكرك وتقديرك بأسلوب راقٍ وهادئ.' },
+      { id: 'quiet-apology', name: 'رسالة مصالحة', category: 'apology', tag: 'اعتذار', icon: '🕊️', bg: 'linear-gradient(135deg, #2c3e50, #1a252f)', desc: 'بداية جديدة بكلمات صادقة وهادئة تلمس القلب.' },
+      { id: 'memory-box', name: 'صندوق الذكريات', category: 'thanks', tag: 'ذكريات', icon: '📸', bg: 'linear-gradient(135deg, #432818, #24140b)', desc: 'اعرض أجمل الصور مع عداد يحسب الأيام منذ أول لقاء.' }
+    ];
+
+    let currentStep = 1;
+    let uploadedImages = [];
+    let uploadedAudioData = null;
+    let uploadedAudioName = '';
+    let activeGift = null;
+    let expAudioEl = null;
+    let pianoTimer = null;
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let countdownTimer = null;
+    let typewriterTimer = null;
+
+    const STORAGE_KEY = 'digital_gifts_free_v1';
+
+    function init() {
+      renderTemplates('all');
+      populateTemplateSelect();
+
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderTemplates(btn.dataset.filter);
+      });
+
+      document.getElementById('imageInput').addEventListener('change', handleImageUpload);
+      document.getElementById('audioInput').addEventListener('change', handleAudioUpload);
+
+      const urlGift = new URLSearchParams(window.location.search).get('gift');
+      if (urlGift) {
+        const found = getSavedGifts().find(g => g.id === urlGift);
+        if (found) openExperience(found);
+      }
+    }
+
+    function renderTemplates(filter) {
+      const grid = document.getElementById('templatesGrid');
+      const list = filter === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.category === filter);
+      grid.innerHTML = list.map(t => `
+        <article class="tpl-card">
+          <div class="tpl-banner" style="background:${t.bg}">
+            <span class="tpl-tag">${t.tag}</span>
+            <span>${t.icon}</span>
+          </div>
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+          <button class="btn btn-outline btn-sm" type="button" onclick="openWizard('${t.id}')">استخدم هذا القالب</button>
+        </article>
+      `).join('');
+    }
+
+    function populateTemplateSelect() {
+      const sel = document.getElementById('giftTemplate');
+      sel.innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');
+    }
+
+    function openWizard(templateId) {
+      if (templateId) document.getElementById('giftTemplate').value = templateId;
+      currentStep = 1;
+      updateStepUI();
+      document.getElementById('wizardModal').classList.add('open');
+    }
+
+    function closeWizard() {
+      document.getElementById('wizardModal').classList.remove('open');
+    }
+
+    function changeStep(delta) {
+      currentStep = Math.max(1, Math.min(3, currentStep + delta));
+      updateStepUI();
+    }
+
+    function updateStepUI() {
+      document.querySelectorAll('.form-step').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentStep);
+      });
+      document.querySelectorAll('.step-pill').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentStep);
+      });
+      document.getElementById('prevBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').style.display = currentStep === 3 ? 'none' : 'inline-flex';
+      document.getElementById('saveBtn').style.display = currentStep === 3 ? 'inline-flex' : 'none';
+    }
+
+    function handleImageUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedImages.push(reader.result);
+          renderThumbs();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function renderThumbs() {
+      const wrap = document.getElementById('imageThumbs');
+      wrap.innerHTML = uploadedImages.map((src, i) => `
+        <div class="thumb-item">
+          <img src="${src}" alt="صورة" />
+          <button type="button" onclick="removeImage(${i})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeImage(idx) {
+      uploadedImages.splice(idx, 1);
+      renderThumbs();
+    }
+
+    function toggleMusicMode() {
+      const mode = document.querySelector('input[name="musicMode"]:checked').value;
+      document.getElementById('audioUploadArea').style.display = mode === 'upload' ? 'flex' : 'none';
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      uploadedAudioName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedAudioData = reader.result;
+        document.getElementById('audioFileName').textContent = file.name;
+        document.getElementById('audioPreview').src = uploadedAudioData;
+        document.getElementById('audioPreviewWrap').style.display = 'flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedAudio() {
+      uploadedAudioData = null;
+      uploadedAudioName = '';
+      document.getElementById('audioInput').value = '';
+      document.getElementById('audioPreview').src = '';
+      document.getElementById('audioPreviewWrap').style.display = 'none';
+    }
+
+    function getSavedGifts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAndPreviewGift() {
+      const musicMode = document.querySelector('input[name="musicMode"]:checked').value;
+      const gift = {
+        id: 'g_' + Date.now(),
+        templateId: document.getElementById('giftTemplate').value,
+        sender: document.getElementById('senderName').value.trim() || 'شخص يحبك',
+        receiver: document.getElementById('receiverName').value.trim() || 'عزيزي',
+        title: document.getElementById('giftTitle').value.trim() || 'رسالة خاصة لك',
+        password: document.getElementById('giftPassword').value.trim(),
+        passwordHint: document.getElementById('passwordHint').value.trim(),
+        unlockDate: document.getElementById('unlockDate').value,
+        memoryDate: document.getElementById('memoryDate').value,
+        reasons: document.getElementById('giftReasons').value.split('
+').map(s => s.trim()).filter(Boolean),
+        message: document.getElementById('giftMessage').value.trim() || 'أردت أن أخبرك في هذه اللحظة أن وجودك في حياتي يصنع فرقاً كبيراً.',
+        scratchText: document.getElementById('scratchText').value.trim() || 'أنت أجمل صدفة في حياتي ❤️',
+        images: [...uploadedImages],
+        musicMode,
+        audioData: musicMode === 'upload' ? uploadedAudioData : null,
+        audioName: musicMode === 'upload' ? uploadedAudioName : '',
+        createdAt: new Date().toISOString()
+      };
+
+      const gifts = getSavedGifts();
+      gifts.unshift(gift);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+      } catch {
+        alert('حجم الصور أو الموسيقى كبير على ذاكرة المتصفح المؤقتة (localStorage)، سيتم فتح المعاينة الآن بدون حفظ دائم. قلّل حجم الملفات أو اربط الموقع بتخزين سحابي مجاني.');
+      }
+
+      closeWizard();
+      openExperience(gift);
+    }
+
+    function openMyGifts() {
+      const list = document.getElementById('myGiftsList');
+      const gifts = getSavedGifts();
+      if (!gifts.length) {
+        list.innerHTML = '<p style="color:var(--text-muted); text-align:center;">لا توجد هدايا محفوظة بعد. اضغط "اصنع هديتك مجاناً" للبدء.</p>';
+      } else {
+        list.innerHTML = gifts.map(g => `
+          <div class="saved-item">
+            <div>
+              <strong>${escapeHtml(g.title)}</strong>
+              <div style="font-size:0.85rem; color:var(--text-muted);">من: ${escapeHtml(g.sender)} ← إلى: ${escapeHtml(g.receiver)}</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" type="button" onclick="openSavedGift('${g.id}')">فتح</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="deleteGift('${g.id}')">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('myGiftsModal').classList.add('open');
+    }
+
+    function closeMyGifts() {
+      document.getElementById('myGiftsModal').classList.remove('open');
+    }
+
+    function openSavedGift(id) {
+      const found = getSavedGifts().find(g => g.id === id);
+      if (found) {
+        closeMyGifts();
+        openExperience(found);
+      }
+    }
+
+    function deleteGift(id) {
+      const gifts = getSavedGifts().filter(g => g.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+      openMyGifts();
+    }
+
+    function openDemoExperience() {
+      openExperience({
+        id: 'demo',
+        templateId: 'royal-love',
+        sender: 'مرسل محب',
+        receiver: 'أغلى الناس',
+        title: 'رسالة من القلب',
+        password: '',
+        passwordHint: '',
+        unlockDate: '',
+        memoryDate: '2024-01-01',
+        reasons: ['لأنك تجعل الأيام العادية أجمل', 'لأن حضورك يبعث على الطمأنينة', 'لأنك دائماً صادق ومميز'],
+        message: 'إلى من يضيء أيامي بهدوئه ولطفه...
+كل لحظة مرت معك كانت ذكرى تستحق أن تُحفظ للأبد.
+شكراً لأنك أنت.',
+        scratchText: 'مفاجأتنا القادمة ستكون قريباً جداً ✨❤️',
+        images: [],
+        musicMode: 'piano',
+        audioData: null
+      });
+    }
+
+    function openExperience(gift) {
+      activeGift = gift;
+      stopAllMedia();
+      document.getElementById('expOverlay').classList.add('open');
+      renderEnvelopeGate(gift);
+    }
+
+    function closeExperience() {
+      stopAllMedia();
+      document.getElementById('expOverlay').classList.remove('open');
+    }
+
+    function renderEnvelopeGate(gift) {
+      const stage = document.getElementById('expStage');
+      const lockedByDate = gift.unlockDate && new Date(gift.unlockDate) > new Date();
+      stage.innerHTML = `
+        <div class="exp-card" style="max-width:460px;">
+          <div style="font-size:0.95rem; color:var(--gold-light); margin-bottom:8px;">رسالة خاصة إلى ${escapeHtml(gift.receiver)}</div>
+          <h2 style="margin-bottom:20px;">${escapeHtml(gift.title)}</h2>
+          <div class="preview-envelope-wrap" style="margin:0 auto 20px; width:fit-content;" onclick="tryOpenEnvelope()">
+            <div class="envelope-card" style="width:280px; height:190px;">
+              <div class="env-flap"></div>
+              <div class="env-seal">💌</div>
+              <div class="env-label">اضغط لفتح الختم</div>
+            </div>
+          </div>
+          ${lockedByDate ? `<p style="color:#ff99b2; margin-bottom:12px;">هذه الكبسولة الزمنية تُفتح في تاريخ: ${escapeHtml(gift.unlockDate)}</p>` : ''}
+          ${gift.password ? `
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:280px; margin:0 auto;">
+              <input type="password" id="unlockPwdInput" placeholder="أدخل كلمة السر" style="text-align:center;" />
+              ${gift.passwordHint ? `<small style="color:var(--text-muted);">تلميح: ${escapeHtml(gift.passwordHint)}</small>` : ''}
+              <div id="pwdError" style="color:#ff8fa3; font-size:0.86rem;"></div>
+            </div>
+          ` : ''}
+          <button class="btn btn-gold" type="button" style="margin-top:16px;" onclick="tryOpenEnvelope()">افتح الرسالة الآن</button>
+        </div>
+      `;
+    }
+
+    function tryOpenEnvelope() {
+      if (!activeGift) return;
+      if (activeGift.password) {
+        const val = (document.getElementById('unlockPwdInput')?.value || '').trim();
+        if (val !== activeGift.password) {
+          document.getElementById('pwdError').textContent = 'كلمة السر غير صحيحة، حاول مرة أخرى.';
+          return;
+        }
+      }
+      burstHearts();
+      startExpMusic();
+      renderGiftContent(activeGift);
+    }
+
+    function renderGiftContent(gift) {
+      const stage = document.getElementById('expStage');
+      stage.innerHTML = `
+        <div class="exp-card">
+          <div style="color:var(--gold-light); font-size:0.9rem; margin-bottom:6px;">من ${escapeHtml(gift.sender)} إلى ${escapeHtml(gift.receiver)}</div>
+          <h2 style="margin-bottom:16px;">${escapeHtml(gift.title)}</h2>
+          <div class="typewriter-text" id="typewriterTarget"></div>
+        </div>
+
+        ${gift.memoryDate ? `
+          <div class="exp-card">
+            <h3>عداد ذكرياتنا منذ ${escapeHtml(gift.memoryDate)}</h3>
+            <div class="countdown-grid" id="cdGrid"></div>
+          </div>
+        ` : ''}
+
+        ${gift.images && gift.images.length ? `
+          <div class="exp-card">
+            <h3>أجمل الصور</h3>
+            <div class="gallery-grid">
+              ${gift.images.map(src => `<img src="${src}" alt="ذكرى" />`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${gift.reasons && gift.reasons.length ? `
+          <div class="exp-card">
+            <h3>أسباب أقدّرك من أجلها</h3>
+            <ul class="reasons-list">
+              ${gift.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        <div class="exp-card">
+          <h3>اخدش الكرت لتكشف المفاجأة</h3>
+          <div class="scratch-wrap">
+            <div class="scratch-secret">${escapeHtml(gift.scratchText)}</div>
+            <canvas id="scratchCanvas" width="360" height="150"></canvas>
+          </div>
+        </div>
+      `;
+
+      runTypewriter(gift.message);
+      if (gift.memoryDate) startCountdown(gift.memoryDate);
+      initScratchCard();
+    }
+
+    function runTypewriter(text) {
+      const target = document.getElementById('typewriterTarget');
+      if (!target) return;
+      let i = 0;
+      target.textContent = '';
+      clearInterval(typewriterTimer);
+      typewriterTimer = setInterval(() => {
+        if (i >= text.length) {
+          clearInterval(typewriterTimer);
+          return;
+        }
+        target.textContent += text[i++];
+      }, 38);
+    }
+
+    function startCountdown(dateStr) {
+      const update = () => {
+        const el = document.getElementById('cdGrid');
+        if (!el) return;
+        const diff = Math.max(0, Date.now() - new Date(dateStr).getTime());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        el.innerHTML = `
+          <div class="cd-box"><div class="cd-num">${days}</div><div class="cd-lbl">يوم</div></div>
+          <div class="cd-box"><div class="cd-num">${hours}</div><div class="cd-lbl">ساعة</div></div>
+          <div class="cd-box"><div class="cd-num">${mins}</div><div class="cd-lbl">دقيقة</div></div>
+          <div class="cd-box"><div class="cd-num">${secs}</div><div class="cd-lbl">ثانية</div></div>
+        `;
+      };
+      update();
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(update, 1000);
+    }
+
+    function initScratchCard() {
+      const canvas = document.getElementById('scratchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c8a136');
+      grad.addColorStop(0.5, '#f2dc91');
+      grad.addColorStop(1, '#a9811d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#3b2806';
+      ctx.font = 'bold 20px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('امسح هنا لكشف المفاجأة ✨', canvas.width / 2, canvas.height / 2 + 6);
+
+      let drawing = false;
+      const scratch = (e) => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        const x = (pt.clientX - rect.left) * (canvas.width / rect.width);
+        const y = (pt.clientY - rect.top) * (canvas.height / rect.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      canvas.addEventListener('mousedown', () => drawing = true);
+      canvas.addEventListener('mouseup', () => drawing = false);
+      canvas.addEventListener('mousemove', scratch);
+      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: true });
+      canvas.addEventListener('touchend', () => drawing = false);
+      canvas.addEventListener('touchmove', scratch, { passive: true });
+    }
+
+    function startExpMusic() {
+      if (!activeGift) return;
+      const btn = document.getElementById('musicToggleBtn');
+      if (activeGift.musicMode === 'upload' && activeGift.audioData) {
+        expAudioEl = new Audio(activeGift.audioData);
+        expAudioEl.loop = true;
+        expAudioEl.play().catch(() => {});
+        isMusicPlaying = true;
+        btn.textContent = '⏸ إيقاف الموسيقى';
+      } else {
+        startPiano();
+        isMusicPlaying = true;
+        btn.textContent = '⏸ إيقاف الموسيقى';
+      }
+    }
+
+    function toggleExpMusic() {
+      const btn = document.getElementById('musicToggleBtn');
+      if (isMusicPlaying) {
+        stopAllMedia(false);
+        btn.textContent = '🎵 تشغيل الموسيقى';
+      } else {
+        startExpMusic();
+      }
+    }
+
+    function startPiano() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
+        let step = 0;
+        clearInterval(pianoTimer);
+        pianoTimer = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.15);
+          step++;
+        }, 700);
+      } catch {}
+    }
+
+    function stopAllMedia(clearTimers = true) {
+      if (expAudioEl) {
+        expAudioEl.pause();
+        expAudioEl = null;
+      }
+      clearInterval(pianoTimer);
+      isMusicPlaying = false;
+      if (clearTimers) {
+        clearInterval(countdownTimer);
+        clearInterval(typewriterTimer);
+      }
+    }
+
+    function burstHearts() {
+      const symbols = ['❤️', '💖', '💕', '✨', '🌹'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 96 + '%';
+        el.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3800);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
