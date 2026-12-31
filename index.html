@@ -1247,8 +1247,7 @@
         passwordHint: document.getElementById('passwordHint').value.trim(),
         unlockDate: document.getElementById('unlockDate').value,
         memoryDate: document.getElementById('memoryDate').value,
-        reasons: document.getElementById('giftReasons').value.split('
-').map(s => s.trim()).filter(Boolean),
+        reasons: document.getElementById('giftReasons').value.split('\n').map(s => s.trim()).filter(Boolean),
         message: document.getElementById('giftMessage').value.trim() || 'أردت أن أخبرك في هذه اللحظة أن وجودك في حياتي يصنع فرقاً كبيراً.',
         scratchText: document.getElementById('scratchText').value.trim() || 'أنت أجمل صدفة في حياتي ❤️',
         images: [...uploadedImages],
@@ -1322,9 +1321,7 @@
         unlockDate: '',
         memoryDate: '2024-01-01',
         reasons: ['لأنك تجعل الأيام العادية أجمل', 'لأن حضورك يبعث على الطمأنينة', 'لأنك دائماً صادق ومميز'],
-        message: 'إلى من يضيء أيامي بهدوئه ولطفه...
-كل لحظة مرت معك كانت ذكرى تستحق أن تُحفظ للأبد.
-شكراً لأنك أنت.',
+        message: 'إلى من يضيء أيامي بهدوئه ولطفه...\nكل لحظة مرت معك كانت ذكرى تستحق أن تُحفظ للأبد.\nشكراً لأنك أنت.',
         scratchText: 'مفاجأتنا القادمة ستكون قريباً جداً ✨❤️',
         images: [],
         musicMode: 'piano',
